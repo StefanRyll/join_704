@@ -1,94 +1,60 @@
 // pageSummary.class.js
 
 class Summary extends Page {
-  summeryContent() {
-    let daytime = Join.sayDaytime();
-    let nDDay, nDMonth, nDYear;
-    let urgendTasks = () => {
-      let theTasks = Join.tasks.filter((t) => t.prio === "Urgent");
-      return theTasks.length;
-    };
+  /**
+   * Counts tasks with the specified status.
+   * @param {string} status - The task status property.
+   * @returns {number} The number of matching tasks.
+   */
+  countTasks(status) {
+    return Join.tasks.filter((task) => task[status]).length;
+  }
 
-    let doneTasks = () => {
-      let count = 0;
-      for (let i = 0; i < Join.tasks.length; i++) {
-        const task = Join.tasks[i];
-        if (task.done) {
-          count++;
-        }
-      }
-      return count;
-    };
-    let todoTasks = () => {
-      let count = 0;
-      for (let i = 0; i < Join.tasks.length; i++) {
-        const taskElement = Join.tasks[i];
-        if (taskElement.todo) {
-          count++;
-        }
-      }
-      return count;
-    };
-    let nextDeadline = () => {
-      let allMonths = [
-        "",
-        "January",
-        "February",
-        "March",
-        "April",
-        "May",
-        "June",
-        "July",
-        "August",
-        "September",
-        "October",
-        "November",
-        "December",
-      ];
-      let getDeadlineDate = () => {
-        let latestDeadline = Join.tasks.sort((taskA, taskB) => {
-          return taskA.date - taskB.date;
-        });
-        latestDeadline = latestDeadline[0];
-        nDDay = latestDeadline.date.getDate();
-        nDMonth = latestDeadline.date.getMonth() + 1;
-        nDYear = latestDeadline.date.getFullYear();
-        return `${allMonths[nDMonth]} ${nDDay}, ${nDYear}`;
-      };
-      if (Join.tasks.length > 0) {
-        return getDeadlineDate();
-      } else {
-        return `No Tasks, here`;
-      }
-    };
-    let progressCount = () => {
-      let count = 0;
-      for (let i = 0; i < Join.tasks.length; i++) {
-        const taskElement = Join.tasks[i];
-        if (taskElement.progress) {
-          count++;
-        }
-      }
-      return count;
-    };
-    let feedbackCount = () => {
-      let count = 0;
-      for (let i = 0; i < Join.tasks.length; i++) {
-        const taskElement = Join.tasks[i];
-        if (taskElement.feedback) {
-          count++;
-        }
-      }
-      return count;
-    };
-    let greetedUser = Join.signedAccount.name === "Guest" ? "" : Join.signedAccount.name;
+  /**
+   * Counts urgent tasks that are not completed.
+   * @returns {number} The number of open urgent tasks.
+   */
+  countUrgentTasks() {
+    return Join.tasks.filter((task) => task.prio === "Urgent" && !task.done).length;
+  }
+
+  /**
+   * Returns the earliest deadline of all open tasks,
+   * including overdue tasks.
+   * @returns {string} The formatted deadline or a fallback message.
+   */
+  getNextDeadline() {
+    const openTasks = Join.tasks.filter((task) => !task.done);
+
+    if (openTasks.length === 0) {
+      return "No open tasks";
+    }
+
+    const sortedTasks = openTasks.sort((a, b) => a.date - b.date);
+
+    return sortedTasks[0].date.toLocaleDateString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
+  }
+
+  /**
+   * Generates the summary page with task statistics
+   * and a personalized greeting.
+   * @returns {string} The HTML template of the summary page.
+   */
+  summaryContent() {
+    const daytime = Join.sayDaytime();
+
+    const greetedUser = Join.signedAccount.name === "Guest" ? "" : Join.signedAccount.name;
     return /*html*/ `
         <div id="summery" class="summery">
         <div id="welcomeOverlay" class="welcome-animation-overlay d-none">
-            <h1 class="welcome-respon-headline">${daytime}</h1><h1 class="welcome-respon-headline" id="greetedUser">${greetedUser}</h1>
+            <h1 class="welcome-respon-headline">${daytime}</h1><h1 class="welcome-respon-headline">${greetedUser}</h1>
         </div>
             <div class="summeryHeadline">
-                <h1 class="">Join 704</h1>
+                <h1>Join 704</h1>
                 <img src="./IMG/Vector 3.png" alt="">
                 <p>Key Metrics at a Glance</p>
             </div>
@@ -97,19 +63,19 @@ class Summary extends Page {
             </div>
             <div class="contentArea">
                 <div class="chipsArea">
-                    <div class="greetingAreaRes"><h3>${daytime}</h3><h4 id="greetedUser">${greetedUser}</h4></div>
+                    <div class="greetingAreaRes"><h3>${daytime}</h3><h4>${greetedUser}</h4></div>
                     <div class="chipsAreaRow">
                         <div class="chip2x" onclick="boardPage()">
                             <div class="chipIcon" ></div>
                             <div class="chipData2x">
-                                <h1>${todoTasks()}</h1>
+                                <h1>${this.countTasks("todo")}</h1>
                                 <p>to do</p>
                             </div>
                         </div>
                         <div class="chip2x" onclick="boardPage()">
                             <div class="chipIcon2" ></div>
                             <div class="chipData2x">
-                                <h1>${doneTasks()}</h1>
+                                <h1>${this.countTasks("done")}</h1>
                                 <p>Done</p>
                             </div>
 
@@ -117,14 +83,14 @@ class Summary extends Page {
                     </div>
                     <div class="chipsAreaRow">
                         <div class="chip1x" onclick="boardPage()">
-                            <img class="chipIcon" src=${"./IMG/urgent.png"} alt="Nix">
+                            <img class="chipIcon" src=${"./IMG/urgent.png"} alt="">
                             <div>
-                                <h1>${urgendTasks()}</h1>
+                                <h1>${this.countUrgentTasks()}</h1>
                                 <p>Urgent</p>
                             </div>
                             <img src="./IMG/Vector 5.png" alt="">
                             <div class="chipData1x">
-                                <h2>${nextDeadline()}</h2>
+                                <h2>${this.getNextDeadline()}</h2>
                                 <p>Upcoming Deadline</p>
                             </div>
                         </div>
@@ -138,13 +104,13 @@ class Summary extends Page {
                         </div>
                         <div class="chip3x">
                             <div class="chipData3x" onclick="boardPage()">
-                                <h2>${progressCount()}</h2>
+                                <h2>${this.countTasks("progress")}</h2>
                                 <p>Tasks in<br>Progress</p>
                             </div>
                         </div>
                         <div class="chip3x">
                             <div class="chipData3x" onclick="boardPage()">
-                                <h2>${feedbackCount()}</h2>
+                                <h2>${this.countTasks("feedback")}</h2>
                                 <p>Awaiting<br>Feedback</p>
                             </div>
                         </div>
@@ -154,7 +120,7 @@ class Summary extends Page {
                     </div>
                     <div></div>
                 </div>
-                <div class="greetingArea"><h3>${daytime}</h3><h4 id="greetedUser">${greetedUser}</h4></div>
+                <div class="greetingArea"><h3>${daytime}</h3><h4>${greetedUser}</h4></div>
             </div>
         </div>
 

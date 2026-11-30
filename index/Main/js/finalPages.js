@@ -149,7 +149,7 @@ function loadComponentsSummary() {
   setState("summary");
   cleanUpAll();
   body.innerHTML = JoinLogin.pageLayoutMain();
-  document.getElementById("content").innerHTML = JoinSummary.summeryContent();
+  document.getElementById("content").innerHTML = JoinSummary.summaryContent();
   showSideAndHead();
   setActiveStyles("summeryActive", "rgba(9, 25, 49, 1)");
   setActiveStyles("responActiveSummery", "rgba(9, 25, 49, 1)");
