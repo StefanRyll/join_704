@@ -169,7 +169,7 @@
     padding-right: 0;
     margin: 10px;
     padding: 10px;
-    overflow-y: hidden;
+    overflow-y: auto;
   }
 
   .summeryHeadline {
