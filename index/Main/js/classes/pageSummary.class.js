@@ -81,8 +81,7 @@ class Summary extends Page {
       }
       return count;
     };
-    let greetedUser =
-      Join.signedAccount.name === "Guest" ? "" : Join.signedAccount.name;
+    let greetedUser = Join.signedAccount.name === "Guest" ? "" : Join.signedAccount.name;
     return /*html*/ `
         <div id="summery" class="summery">
         <div id="welcomeOverlay" class="welcome-animation-overlay d-none">
@@ -160,15 +159,5 @@ class Summary extends Page {
         </div>
 
             `;
-  }
-  checkTasksDone() {
-    let count = 0;
-    for (let i = 0; i < this.tasks.length; i++) {
-      const task = this.tasks[i];
-      if (task.done) {
-        count++;
-      }
-    }
-    return count;
   }
 }

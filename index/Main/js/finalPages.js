@@ -30,12 +30,7 @@ async function startPage() {
     if (window.firebaseAuth.currentUser) {
       const firebaseUser = window.firebaseAuth.currentUser;
 
-      Join.signedAccount = new Account(
-        firebaseUser.displayName || firebaseUser.email,
-        firebaseUser.email,
-        "",
-        "",
-      );
+      Join.signedAccount = new Account(firebaseUser.displayName || firebaseUser.email, firebaseUser.email, "", "");
       await loadAccounts();
       await loadTasks();
     }
@@ -101,10 +96,7 @@ function redirectSignedUser(currentState) {
  */
 function startAnimation() {
   setState("logIn");
-  body.innerHTML =
-    JoinLogin.startAnimationOverlay() +
-    JoinLogin.startAnimation() +
-    JoinLogin.logInContent();
+  body.innerHTML = JoinLogin.startAnimationOverlay() + JoinLogin.startAnimation() + JoinLogin.logInContent();
 }
 
 /**
@@ -152,8 +144,9 @@ async function summeryPage() {
 
 /**
  * Loads and displays the components for the summary page.
- */ function loadComponentsSummary() {
-  setState("Summary");
+ */
+function loadComponentsSummary() {
+  setState("summary");
   cleanUpAll();
   body.innerHTML = JoinLogin.pageLayoutMain();
   document.getElementById("content").innerHTML = JoinSummary.summeryContent();
@@ -250,8 +243,7 @@ function addTaskPage() {
   setState("addTask");
   cleanUpAll();
   body.innerHTML = Join.pageLayoutMain();
-  document.getElementById("content").innerHTML =
-    JoinBoard.generateHTMLaddTaskWindowForm(4);
+  document.getElementById("content").innerHTML = JoinBoard.generateHTMLaddTaskWindowForm(4);
   showSideAndHead();
   setActiveStyles("addTaskActive", "rgba(9, 25, 49, 1)");
   setActiveStyles("responActiveAddTask", "rgba(9, 25, 49, 1)");
