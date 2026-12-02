@@ -168,7 +168,7 @@ class Board extends Page {
               <div class="empty-tasks" id="emptyTaskTodo">
                 <p>No tasks To do</p>
               </div>
-              <div class="canban-style" id="kambanTodo"></div>
+              <div class="kanban-style" id="kambanTodo"></div>
             </div>
           </div>
           <div class="board-actionbar">
@@ -199,7 +199,7 @@ class Board extends Page {
               <div class="empty-tasks" id="emptyTaskInprogress">
                 <p>No tasks In progress</p>
               </div>
-              <div class="canban-style" id="kambanInprogress"></div>
+              <div class="kanban-style" id="kambanInprogress"></div>
             </div>
           </div>
           <div class="board-actionbar">
@@ -230,7 +230,7 @@ class Board extends Page {
               <div class="empty-tasks" id="emptyTaskFeedback">
                 <p>No tasks Await feedback</p>
               </div>
-              <div class="canban-style" id="kambanFeedback"></div>
+              <div class="kanban-style" id="kambanFeedback"></div>
             </div>
           </div>
           <div class="board-actionbar">
@@ -248,7 +248,7 @@ class Board extends Page {
               <div class="empty-tasks" id="emptyTaskDone">
                 <p>No tasks Done</p>
               </div>
-              <div class="canban-style" id="kambanDone"></div>
+              <div class="kanban-style" id="kambanDone"></div>
             </div>
           </div>
         </div>
