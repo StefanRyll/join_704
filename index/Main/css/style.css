@@ -17,6 +17,16 @@
   font-family: inter, sans-serif !important;
 }
 
+a {
+  text-decoration: none;
+  color: black;
+}
+
+a:hover {
+  cursor: pointer;
+  transition: 100ms ease-in-out;
+}
+
 .draggable {
   transition: transform 0.2s;
 }

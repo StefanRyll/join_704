@@ -29,8 +29,8 @@ class Login extends Page {
                             <div class="passwordAndLabel">
                                 <div class="frame-14" onclick="visibility()" id="loginPasswordFrame">
                                     <input type="password" autocomplete="current-password" class="frame-157" placeholder="Password" id="loginPassword" required>
-                                    <img class="input-icon curser-pointer" id="pass-status" src="./IMG/lock.png" onclick="viewPassword()">                      
-                                    <img class="curser-pointer input-icon d-none" id="pass-status-eye" src="./IMG/visibility_off.png" onclick="viewPassword()">                      
+                                    <img class="input-icon cursor-pointer" id="pass-status" src="./IMG/lock.png" onclick="viewPassword()">                      
+                                    <img class="cursor-pointer input-icon d-none" id="pass-status-eye" src="./IMG/visibility_off.png" onclick="viewPassword()">                      
                                 </div>
                                 <label class="falsePassword" for="loginPassword">Incorrect username or password. Please try again!</label>
                             </div>                       
@@ -127,14 +127,14 @@ class Login extends Page {
                                     <label class="falseEmail">Email address already exists.</label>
                                 <div class="frame-14" onclick="visibility()">
                                     <input minlength="8" autocomplete="new-password" type="password" class="frame-157" placeholder="Password" id="signUpInputPassword">
-                                    <img class="input-icon curser-pointer" id="pass-status" src="./IMG/visibility_off.png" onclick="viewPasswordSignUp()">
-                                    <img class="curser-pointer input-icon d-none" id="pass-status-eye" src="./IMG/visibility_off.png" onclick="viewPasswordSignUp()">
+                                    <img class="input-icon cursor-pointer" id="pass-status" src="./IMG/visibility_off.png" onclick="viewPasswordSignUp()">
+                                    <img class="cursor-pointer input-icon d-none" id="pass-status-eye" src="./IMG/visibility_off.png" onclick="viewPasswordSignUp()">
                                 </div>
                                 <div class="passwordAndLabel">
                                     <div id="passwordCheckArea" class="frame-14" onclick="visibilityConfirm()">
                                         <input minlength="8" autocomplete="new-password" type="password" class="frame-157" placeholder="Confirm Password" id="signUpInputPasswordConfirm">
-                                        <img class="input-icon curser-pointer" id="pass-status-confirm" src="./IMG/visibility_off.png" onclick="viewPasswordSignUpConfirm()">
-                                        <img class="curser-pointer input-icon d-none" id="pass-status-eye-confirm" src="./IMG/visibility_off.png" onclick="viewPasswordSignUpConfirm()">
+                                        <img class="input-icon cursor-pointer" id="pass-status-confirm" src="./IMG/visibility_off.png" onclick="viewPasswordSignUpConfirm()">
+                                        <img class="cursor-pointer input-icon d-none" id="pass-status-eye-confirm" src="./IMG/visibility_off.png" onclick="viewPasswordSignUpConfirm()">
                                     </div>
                                     <label class="falsePassword" for="loginPassword">Ups! Something went wrong, try again!</label>
                                 </div>

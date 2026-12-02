@@ -15,15 +15,6 @@
   justify-content: flex-end;
 }
 
-a {
-  text-decoration: none;
-  color: black;
-}
-
-a:hover {
-  cursor: pointer;
-  transition: 100ms ease-in-out;
-}
 .redFrame {
   border-color: #ff4646 !important;
 }
@@ -73,7 +64,7 @@ a:hover {
   border: none;
   width: 91px !important;
   height: 49px;
-  padding: 15px, 16px, 15px, 16px;
+  padding: 15px 16px;
   border-radius: 8px;
   gap: 10px;
   background: var(--general-button-inactive);
@@ -82,7 +73,6 @@ a:hover {
   font-size: 16px;
   font-weight: 700;
   line-height: 19px;
-  letter-spacing: 0em;
   text-align: center;
 }
 
@@ -113,7 +103,6 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  /* flex-direction: column; */
   width: 100%;
   height: 100vh;
 }
@@ -150,14 +139,11 @@ a:hover {
   align-items: center;
   border: 1px solid rgba(209, 209, 209, 1);
   border-radius: 10px;
-  padding: 12px 21px 12px 21px;
+  padding: 12px 21px;
 }
 
-/* .frame-14:focus-within {
-    border: 1px solid var(--lightblue);
-} */
-
-.frame-157 {
+.frame-157,
+.frame-158 {
   border: none;
   width: 422px;
   height: 32px;
@@ -168,42 +154,24 @@ a:hover {
   text-align: left;
 }
 
-.frame-157:hover {
-  cursor: pointer;
-}
-
-.frame-157:focus {
-  outline: none;
-}
-
 .frame-158 {
-  border: none;
   gap: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 422px;
-  height: 32px;
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0em;
-  text-align: left;
 }
 
+.frame-157:hover,
 .frame-158:hover {
   cursor: pointer;
 }
 
+.frame-157:focus,
 .frame-158:focus {
   outline: none;
 }
 
-.frame-157::placeholder {
-  padding: 4px;
-  color: var(--placeholder);
-}
-
+.frame-157::placeholder,
 .frame-158::placeholder {
   padding: 4px;
   color: var(--placeholder);
@@ -216,7 +184,7 @@ a:hover {
   filter: opacity(0.5);
 }
 
-.curser-pointer {
+.cursor-pointer {
   cursor: pointer;
 }
 
@@ -244,7 +212,7 @@ a:hover {
 .login-btn {
   width: 110px;
   height: 48px;
-  padding: 15px 24px 15px 24px;
+  padding: 15px 24px;
   border-radius: 8px;
   gap: 10px;
 }
