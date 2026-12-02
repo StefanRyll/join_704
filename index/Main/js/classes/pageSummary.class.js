@@ -54,7 +54,7 @@ class Summary extends Page {
             <h1 class="welcome-respon-headline">${daytime}</h1><h1 class="welcome-respon-headline">${greetedUser}</h1>
         </div>
             <div class="summeryHeadline">
-                <h1>Join 704</h1>
+                <h1>Join</h1>
                 <img src="./IMG/Vector 3.png" alt="">
                 <p>Key Metrics at a Glance</p>
             </div>
