@@ -1,9 +1,5 @@
 /* boardAddTask.css */
 
-.d-none {
-  display: none;
-}
-
 /*********************************
   RENDER ADD TASK
 *********************************/
@@ -12,16 +8,12 @@
   z-index: 10;
   position: fixed;
   inset: 0;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
   width: 100%;
   height: 100vh;
-
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
-
   animation: slideTest 225ms ease-in-out;
 }
 
@@ -57,13 +49,9 @@
 .add-task-card {
   display: flex;
   flex-direction: column;
-
   background-color: var(--white);
-
   height: 870px;
-
   border-radius: 30px;
-
   gap: 57px;
 }
 
@@ -86,18 +74,14 @@
 
 .headline-add-task h3 {
   margin: 0;
-
   font-size: 61px;
   font-weight: 700;
 }
 
 .board-task-middle {
   display: flex;
-
   height: 65vh;
-
   margin-top: 32px;
-
   overflow-x: hidden;
   overflow-y: auto;
 }
@@ -105,18 +89,24 @@
 /*********************************
   GENERAL INPUTS
 *********************************/
+.board-task-input input:focus,
+.input-description textarea:focus,
+.board-input-date:focus-within,
+.assign-container:focus-within,
+#taskCardEDesc:focus {
+  border-color: var(--lightblue);
+}
 
 .board-task-input {
   display: flex;
   flex-direction: column;
-
   gap: 8px;
 }
 
 .board-task-input label,
-.board-task-input p {
+.board-task-input p,
+.assigned-contact p {
   color: var(--version-2-main-color);
-
   font-family: Inter;
   font-size: 20px;
   font-style: normal;
@@ -124,13 +114,13 @@
   line-height: 120%;
 }
 
-.board-task-input p {
+.board-task-input p,
+.assigned-contact p {
   margin: 0;
 }
-
-.board-task-input label sup {
+.board-task-input label sup,
+.category label sub {
   color: #ff8190;
-
   font-size: 20px;
   font-weight: 400;
 }
@@ -138,21 +128,19 @@
 .board-task-input input,
 .board-task-input-button-style input {
   align-self: stretch;
-
   padding: 0.75em 1.3em;
-
   border: 1px solid #d1d1d1;
   border-radius: 10px;
-
   background-color: var(--white);
-
   font-size: 20px;
   font-style: normal;
   font-weight: 400;
 }
 
 .board-task-input input::placeholder,
-.button-hover input::placeholder {
+.button-hover input::placeholder,
+.input-description textarea::placeholder,
+.assign-container input::placeholder {
   color: var(--placeholder);
 }
 
@@ -178,9 +166,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-
   gap: 16px;
-
   margin-left: 75px;
   margin-right: 48px;
 }
@@ -192,17 +178,13 @@
 .input-description {
   display: flex;
   flex-direction: column;
-
   width: 100%;
-
   gap: 8px;
 }
 
 .input-description p {
   margin: 0;
-
   color: var(--version-2-main-color);
-
   font-size: 20px;
   font-weight: 400;
 }
@@ -211,25 +193,15 @@
   display: flex;
   align-items: flex-start;
   align-self: stretch;
-
   width: 19.5em;
   height: 70px;
-
   padding: 0.75em 1.3em;
-
   border: 1px solid #d1d1d1;
   border-radius: 10px;
-
   background-color: var(--white);
-
   font-size: 20px;
   font-weight: 400;
-
   resize: none;
-}
-
-.input-description textarea::placeholder {
-  color: var(--placeholder);
 }
 
 .input-description textarea:focus {
@@ -237,24 +209,12 @@
 }
 
 .input-description textarea:hover {
-  cursor: pointer;
+  cursor: text;
 }
 
 /*********************************
   ASSIGNED CONTACTS
 *********************************/
-
-.assigned-contact p {
-  margin: 0;
-
-  color: var(--version-2-main-color);
-
-  font-family: Inter;
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 120%;
-}
 
 .assign-container {
   display: flex;
@@ -277,19 +237,13 @@
   border: none;
 }
 
-.assign-container input::placeholder {
-  color: var(--placeholder);
-}
-
 .assign-container img {
   margin-right: 5px;
 }
 
 .assign-container img:hover {
   cursor: pointer;
-
   background-color: #d9d9d9;
-
   border-radius: 50%;
 }
 
@@ -300,9 +254,7 @@
 .field-required-addtask {
   display: flex;
   align-items: baseline;
-
   gap: 5px;
-
   margin-left: 74px;
 }
 
@@ -312,7 +264,6 @@
 
 .field-required-text sub {
   color: #ff8190;
-
   font-family: Inter;
   font-size: 20px;
   font-style: normal;
@@ -332,7 +283,7 @@
   SEPARATOR
 *********************************/
 
-.seperator-add-task {
+.separator-add-task {
   margin-top: 32px;
 }
 
@@ -344,20 +295,15 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-
   gap: 24px;
-
   margin-right: 65px;
   margin-left: 48px;
 }
 
 .close-button-add-task:hover {
   cursor: pointer;
-
   background-color: #d9d9d9;
-
   border-radius: 50%;
-
   transition: 100ms ease-in-out;
 }
 
@@ -368,42 +314,30 @@
 .input-date {
   display: flex;
   flex-direction: column;
-
   margin-bottom: 12px;
 }
 
 .board-input-date {
   display: flex;
   align-items: center;
-
   width: 27.5em;
   height: 48px;
-
   border: 1px solid #d1d1d1;
   border-radius: 10px;
-
   background-color: var(--white);
 }
 
 .board-input-date input[type="date"] {
   position: relative;
-
   box-sizing: border-box;
-
   width: 100%;
   height: 100%;
-
   padding: 0 48px 0 20px;
-
   border: none;
   border-radius: 10px;
-
   outline: none;
-
   background-color: transparent;
-
   color: var(--version-2-main-color);
-
   font-family: Inter;
   font-size: 20px;
   font-style: normal;
@@ -412,15 +346,11 @@
 
 .board-input-date input[type="date"]::-webkit-calendar-picker-indicator {
   position: absolute;
-
   right: 16px;
-
   width: 20px;
   height: 20px;
-
   margin: 0;
   padding: 0;
-
   cursor: pointer;
 }
 
@@ -433,13 +363,11 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-
   gap: 8px;
 }
 
 .prio-category p {
   margin: 0;
-
   font-family: Inter;
   font-size: 20px;
   font-style: normal;
@@ -451,18 +379,14 @@
   display: flex;
   justify-content: center;
   align-items: center;
-
   width: 27.5em;
   height: 56px;
-
   gap: 16px;
 }
 
 .prio-buttons-style input {
   border: none;
-
   background-color: var(--white);
-
   cursor: pointer;
 }
 
@@ -474,24 +398,13 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-
   gap: 8px;
 }
 
 .category label {
   display: flex;
-
   gap: 2px;
-
   color: var(--version-2-main-color);
-
-  font-size: 20px;
-  font-weight: 400;
-}
-
-.category label sub {
-  color: #ff8190;
-
   font-size: 20px;
   font-weight: 400;
 }
@@ -500,24 +413,17 @@
   display: flex;
   justify-content: center;
   align-items: center;
-
   flex: 1 0 0;
-
   padding: 16px 10px;
-
   gap: 8px;
-
   border: none;
   border-radius: 10px;
-
   background-color: var(--white);
-
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
 }
 
 .category-button:hover {
   cursor: pointer;
-
   box-shadow: 0 6px 4px rgba(0, 0, 0, 0.1);
 }
 
@@ -548,14 +454,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   height: 2em;
-
   padding-left: 1.5em;
   padding-right: 0.5em;
-
   border-radius: 10px;
-
   background-color: #d1d1d1;
 }
 
@@ -567,7 +469,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-
   gap: 8px;
 }
 
@@ -592,11 +493,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   padding-right: 0.5em;
-
   border-bottom: 1px solid #005dff;
-
   background-color: var(--white);
 }
 
@@ -611,25 +509,19 @@
 .fix-todo-subtask img:hover,
 .fix-container img:hover {
   cursor: pointer;
-
   background-color: #d9d9d9;
-
   border-radius: 50%;
 }
 
 .fix-subtask-icons {
   display: flex;
-
   gap: 8px;
 }
 
 .fix-todo-subtask input {
   width: 26em;
-
   border: none;
-
   outline: none;
-
   color: var(--version-2-main-color);
 }
 
@@ -639,9 +531,7 @@
 
 .bottom-button {
   display: flex;
-
   gap: 25px;
-
   margin-right: 65px;
 }
 
@@ -650,29 +540,21 @@
   display: flex;
   justify-content: center;
   align-items: center;
-
   padding: 16px;
-
   gap: 4px;
-
   border-radius: 10px;
 }
 
 .cancel-button {
   border: 1px solid var(--version-2-main-color);
-
   background-color: var(--white);
 }
 
 .cancel-button:hover {
   cursor: pointer;
-
   border-color: var(--general-button-hover);
-
   color: var(--general-button-hover);
-
   box-shadow: 0 6px 4px rgba(0, 0, 0, 0.1);
-
   transition: 100ms ease-in-out;
 }
 
@@ -689,27 +571,20 @@
 
 .create-task-button {
   border: 1px solid var(--version-2-main-color);
-
   background-color: var(--version-2-main-color);
-
   color: var(--white);
 }
 
 .create-task-button:hover {
   cursor: pointer;
-
   border-color: var(--general-button-hover);
-
   background-color: var(--general-button-hover);
-
   box-shadow: 0 6px 4px rgba(0, 0, 0, 0.1);
-
   transition: 100ms ease-in-out;
 }
 
 .create-task-button span {
   color: var(--white);
-
   font-family: Inter;
   font-size: 21px;
   font-style: normal;
@@ -725,9 +600,7 @@
   display: flex;
   justify-content: space-between;
   align-items: end;
-
   width: 100%;
-
   margin-bottom: 25px;
 }
 
