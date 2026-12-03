@@ -38,7 +38,7 @@
   font-size: 44px;
   line-height: 1.1;
   text-align: left;
-  margin: 0 0 28px 0;
+  margin: 0 0 28px;
 }
 
 .taskCard > p {
@@ -46,14 +46,14 @@
   line-height: 1.5;
   width: 100%;
   text-align: start;
-  margin: 0 0 30px 0;
+  margin: 0 0 30px;
   color: #2a3647;
 }
 
 .taskCard-date-prio {
   display: flex;
   flex-direction: column;
-  margin: 0 0 28px 0;
+  margin: 0 0 28px;
   padding: 20px 0;
   gap: 14px;
   border-top: 1px solid #e7e7e7;
@@ -103,11 +103,20 @@
 .taskCardAssignment > p {
   font-size: 19px;
   font-weight: 500;
-  margin: 0 0 12px 0;
+  margin: 0 0 12px;
 }
 
-#taskCardAssinedList {
+#taskCardAssignedList {
   padding-left: 10px;
+}
+
+.taskCardFooter {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 28px;
 }
 
 .deleteBtn {
@@ -121,15 +130,6 @@
   background-image: url("../IMG/deleteBtnHover.png");
   cursor: pointer;
   transition: 0.1s ease-in-out;
-}
-
-.taskCardFooter {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 14px;
-  margin-top: auto;
-  padding-top: 28px;
 }
 
 .editBtn {
@@ -156,11 +156,6 @@
 .styleEditTask {
   overflow-y: scroll;
 }
-
-/* .editTaskCard {
-  width: 100%;
-  height: 100%;
-} */
 
 .editTask {
   background-color: white;
@@ -208,7 +203,7 @@
 .taskCardSubtasks > p {
   font-size: 19px;
   font-weight: 500;
-  margin: 0 0 10px 0;
+  margin: 0 0 10px;
 }
 
 .subtask-list {
@@ -264,14 +259,22 @@
 #taskCardETitle,
 #taskCardEDesc,
 #taskCardEDate,
+.assignContactsCard input {
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 120%;
+}
+
+#taskCardETitle,
+#taskCardEDesc,
+#taskCardEDate,
 .assignContactsCard {
   box-sizing: border-box;
   width: 100%;
   align-self: stretch;
-
   border: 1px solid #d1d1d1;
   border-radius: 10px;
-
   background-color: #fff;
   color: #000;
 }
@@ -279,50 +282,30 @@
 #taskCardETitle {
   height: 48px;
   padding: 8px 16px;
-
   font-family: Inter;
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 120%;
 }
 
 #taskCardEDesc {
   height: 120px;
   padding: 16px 14px;
-
   font-family: "Open Sans", sans-serif;
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 120%;
-
   resize: none;
 }
 
 #taskCardEDate {
   position: relative;
-
   height: 48px;
   padding: 8px 44px 8px 14px;
-
   font-family: Inter;
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 120%;
 }
 
 #taskCardEDate::-webkit-calendar-picker-indicator {
   position: absolute;
   right: 14px;
-
   width: 20px;
   height: 20px;
-
   margin: 0;
   padding: 0;
-
   cursor: pointer;
 }
 
@@ -330,7 +313,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   min-height: 48px;
   padding: 8px 14px;
 }
@@ -338,18 +320,11 @@
 .assignContactsCard input {
   flex: 1;
   min-width: 0;
-
   border: none;
   outline: none;
-
   background-color: transparent;
   color: #000;
-
   font-family: Inter;
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 120%;
 }
 
 .assignContactsCard img:hover {
@@ -358,19 +333,11 @@
   border-radius: 50%;
 }
 
-/* Category und Priority im Edit-Modus */
+/* Category and priority in edit mode */
 
 .style-task .category,
-.style-task .prio-category {
-  box-sizing: border-box;
-  width: 100%;
-}
-
-.style-task .category select {
-  box-sizing: border-box;
-  width: 100%;
-}
-
+.style-task .prio-category,
+.style-task .category select,
 .style-task .prio-category-container {
   box-sizing: border-box;
   width: 100%;
@@ -387,18 +354,9 @@
 
   #taskCardETitle,
   #taskCardEDesc,
-  #taskCardEDate {
-    font-size: 16px;
-  }
-
-  .assignContactsCard input {
-    font-size: 16px;
-  }
-
-  .taskCard p {
-    font-size: 16px;
-  }
-
+  #taskCardEDate,
+  .assignContactsCard input,
+  .taskCard p,
   .editTask label {
     font-size: 16px;
   }
@@ -408,21 +366,12 @@
   }
 
   .taskCardAttribute {
-    display: flex;
-    align-items: center;
     gap: 8px;
   }
 
   .tinyAccountTaskCard {
-    width: 100%;
     height: 56px;
-
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-
     gap: 16px;
-
     font-size: 16px;
   }
 }

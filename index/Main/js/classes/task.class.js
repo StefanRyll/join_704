@@ -161,7 +161,7 @@ class Task {
                 </div>
                 <div class="taskCardAssignment">
                     <p>Assigned to: </p>
-                    <div id="taskCardAssinedList">
+                    <div id="taskCardAssignedList">
                         ${renderWorker()}
                     </div>
                 
@@ -301,17 +301,14 @@ class Task {
    * @returns {void}
    */
   updateProgressBar(x) {
-    const progressContainer = document.getElementById(
-      `tinyTaskCardSubtaskSection${x}`,
-    );
+    const progressContainer = document.getElementById(`tinyTaskCardSubtaskSection${x}`);
     if (progressContainer) {
       const totalSubtasks = this.subTasks.length;
 
       if (totalSubtasks === 0) {
         progressContainer.classList.add("d-none");
       } else {
-        const overallProgress =
-          (this.countCompletedSubtasks() / totalSubtasks) * 100;
+        const overallProgress = (this.countCompletedSubtasks() / totalSubtasks) * 100;
         const progressbar = document.getElementById(`progressBar${x}`);
         progressbar.style.width = `${overallProgress}%`;
       }
