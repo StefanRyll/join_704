@@ -30,7 +30,12 @@ async function startPage() {
     if (window.firebaseAuth.currentUser) {
       const firebaseUser = window.firebaseAuth.currentUser;
 
-      Join.signedAccount = new Account(firebaseUser.displayName || firebaseUser.email, firebaseUser.email, "", "");
+      Join.signedAccount = new Account(
+        firebaseUser.displayName || firebaseUser.email || "Guest",
+        firebaseUser.email,
+        "",
+        "",
+      );
       await loadAccounts();
       await loadTasks();
     }

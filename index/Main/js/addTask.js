@@ -47,24 +47,11 @@ async function createTask(x) {
   const category = document.getElementById("taskCategoryInput").value;
   const subTask = subtaskTemp;
   let newTask = new Task(title, worker, desc, date, prio, category, subTask);
-  const isSaved = await updateTask(
-    newTask,
-    x,
-    title,
-    worker,
-    desc,
-    date,
-    prio,
-    category,
-    subTask,
-  );
-
-  // console.log("before IF; Success timer executed");
+  const isSaved = await updateTask(newTask, x, title, worker, desc, date, prio, category, subTask);
 
   if (isSaved) {
     boardPage();
     setTimeout(() => {
-      // console.log("after IF; Success timer executed");
       successOverlayTask();
     }, 500);
   }
@@ -78,16 +65,7 @@ async function createTaskPage() {
   const prio = prioTemp;
   const category = document.getElementById("taskCategoryInput").value;
   const subTask = subtaskTemp;
-  let newTask = new Task(
-    title,
-    worker,
-    desc,
-    date,
-    prio,
-    category,
-    subTask,
-    true,
-  );
+  let newTask = new Task(title, worker, desc, date, prio, category, subTask, true);
   Join.tasks.push(newTask);
 
   try {
@@ -117,17 +95,7 @@ async function createTaskPage() {
  * @param {string} category - The category of the task.
  * @param {boolean} subTask - A flag indicating if the task is a subtask.
  */
-async function updateTask(
-  newTask,
-  x,
-  title,
-  worker,
-  desc,
-  date,
-  prio,
-  category,
-  subTask,
-) {
+async function updateTask(newTask, x, title, worker, desc, date, prio, category, subTask) {
   createNewTask(newTask, x);
   Join.tasks.push(newTask);
   try {
@@ -379,10 +347,7 @@ function renderSubtasks() {
 
   for (let m = 0; m < subtaskTemp.length; m++) {
     let newSubtasks = subtaskTemp[m];
-    createNewSubtaskContainer.innerHTML += JoinBoard.generateHTMLAddSubtask(
-      newSubtasks.text,
-      m,
-    );
+    createNewSubtaskContainer.innerHTML += JoinBoard.generateHTMLAddSubtask(newSubtasks.text, m);
   }
 }
 /**

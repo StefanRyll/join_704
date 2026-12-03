@@ -15,9 +15,7 @@ function serializeContacts(contacts) {
 }
 
 function decodeContacts(contacts) {
-  return contacts.map(
-    (contact) => new Contact(contact.name, contact.email, contact.tel),
-  );
+  return contacts.map((contact) => new Contact(contact.name, contact.email, contact.tel));
 }
 
 async function initializeDummyContacts() {
@@ -38,18 +36,12 @@ async function initializeDummyContacts() {
  */
 async function saveAccounts() {
   try {
-    const contactsDocument = window.firestoreDoc(
-      window.db,
-      CONTACTS_COLLECTION,
-      CONTACTS_DOCUMENT,
-    );
+    const contactsDocument = window.firestoreDoc(window.db, CONTACTS_COLLECTION, CONTACTS_DOCUMENT);
 
     await window.firestoreSetDoc(contactsDocument, {
       contacts: serializeContacts(Join.accounts),
       updatedAt: new Date().toISOString(),
     });
-
-    console.log("Contacts saved to Firestore");
   } catch (error) {
     console.error("Error saving contacts:", error);
     throw error;
@@ -62,27 +54,18 @@ async function saveAccounts() {
  */
 async function loadAccounts() {
   try {
-    const contactsDocument = window.firestoreDoc(
-      window.db,
-      CONTACTS_COLLECTION,
-      CONTACTS_DOCUMENT,
-    );
+    const contactsDocument = window.firestoreDoc(window.db, CONTACTS_COLLECTION, CONTACTS_DOCUMENT);
 
     const contactsSnapshot = await window.firestoreGetDoc(contactsDocument);
 
     if (!contactsSnapshot.exists()) {
       Join.accounts = [];
-      console.log("No contacts found in Firestore");
       return;
     }
 
     const firestoreData = contactsSnapshot.data();
 
-    Join.accounts = decodeContacts(firestoreData.contacts).sort((a, b) =>
-      a.name.localeCompare(b.name),
-    );
-
-    console.log("Contacts loaded from Firestore:", Join.accounts);
+    Join.accounts = decodeContacts(firestoreData.contacts).sort((a, b) => a.name.localeCompare(b.name));
   } catch (error) {
     console.error("Error loading contacts:", error);
     throw error;
@@ -95,18 +78,12 @@ async function loadAccounts() {
  */
 async function saveTasks() {
   try {
-    const taskDocument = window.firestoreDoc(
-      window.db,
-      TASKS_COLLECTION,
-      TASKS_DOCUMENT,
-    );
+    const taskDocument = window.firestoreDoc(window.db, TASKS_COLLECTION, TASKS_DOCUMENT);
 
     await window.firestoreSetDoc(taskDocument, {
       tasks: serializeTasks(Join.tasks),
       updatedAt: new Date().toISOString(),
     });
-
-    console.log("Tasks saved to Firestore");
   } catch (error) {
     console.error("Error saving tasks:", error);
     throw error;
@@ -119,25 +96,18 @@ async function saveTasks() {
  */
 async function loadTasks() {
   try {
-    const taskDocument = window.firestoreDoc(
-      window.db,
-      TASKS_COLLECTION,
-      TASKS_DOCUMENT,
-    );
+    const taskDocument = window.firestoreDoc(window.db, TASKS_COLLECTION, TASKS_DOCUMENT);
 
     const taskSnapshot = await window.firestoreGetDoc(taskDocument);
 
     if (!taskSnapshot.exists()) {
       Join.tasks = [];
-      console.log("No tasks found in Firestore");
       return;
     }
 
     const firestoreData = taskSnapshot.data();
 
     Join.tasks = decodeTasks(firestoreData.tasks);
-
-    console.log("Tasks loaded from Firestore:", Join.tasks);
   } catch (error) {
     console.error("Error loading tasks:", error);
     throw error;
@@ -159,25 +129,9 @@ function normalizeTaskDate(date) {
  */
 function decodeTasks(jsonData) {
   return jsonData.map(
-    ({
-      title,
-      Category: category,
-      date,
-      desc,
-      todo,
-      done,
-      feedback,
-      prio,
-      progress,
-      subTasks,
-      worker,
-    }) => {
-      const subTaskObjects = subTasks.map(
-        (st) => new Subtask(st.text, st.done),
-      );
-      const workerObjects = worker.map(
-        (w) => new Contact(w.name, w.email, w.tel),
-      );
+    ({ title, Category: category, date, desc, todo, done, feedback, prio, progress, subTasks, worker }) => {
+      const subTaskObjects = subTasks.map((st) => new Subtask(st.text, st.done));
+      const workerObjects = worker.map((w) => new Contact(w.name, w.email, w.tel));
       return new Task(
         title,
         workerObjects,
@@ -201,6 +155,12 @@ async function initializeDummyTasks() {
     throw new Error(`Failed to load dummy tasks: ${response.status}`);
   }
   const dummyTasks = await response.json();
+
+  dummyTasks.forEach((task, index) => {
+    const date = new Date();
+    date.setDate(date.getDate() + 3 + index * 2);
+    task.date = date.toISOString();
+  });
 
   Join.tasks = decodeTasks(dummyTasks);
 
