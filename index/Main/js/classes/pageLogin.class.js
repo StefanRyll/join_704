@@ -24,16 +24,16 @@ class Login extends Page {
                         <form class="login-container" onsubmit="logInUser(); return false">
                             <div class="frame-14">
                                 <input type="email" class="frame-157" autocomplete="username" placeholder="Email" id="loginEmail" required>
-                                <img class="input-icon" src="./IMG/mail.png"> 
+                                <img class="input-icon" src="./IMG/mail.png">
                             </div>
                             <div class="passwordAndLabel">
                                 <div class="frame-14" onclick="visibility()" id="loginPasswordFrame">
                                     <input type="password" autocomplete="current-password" class="frame-157" placeholder="Password" id="loginPassword" required>
-                                    <img class="input-icon cursor-pointer" id="pass-status" src="./IMG/lock.png" onclick="viewPassword()">                      
-                                    <img class="cursor-pointer input-icon d-none" id="pass-status-eye" src="./IMG/visibility_off.png" onclick="viewPassword()">                      
+                                    <img class="input-icon cursor-pointer" id="pass-status" src="./IMG/lock.png" onclick="viewPassword()">
+                                    <img class="cursor-pointer input-icon d-none" id="pass-status-eye" src="./IMG/visibility_off.png" onclick="viewPassword()">
                                 </div>
                                 <label class="falsePassword" for="loginPassword">Incorrect username or password. Please try again!</label>
-                            </div>                       
+                            </div>
                             <label class="remember-me">
                             <div class="check-box" id="checkbox" onclick="checkboxActivate()">
                                 <input id="rememberCheckbox" class="checkbox" type="checkbox">
@@ -48,6 +48,7 @@ class Login extends Page {
                             </div>
                         </form>
                     </div>
+                    
                     <footer class="login-footer">
                         <div class="frame-156-footer">
                             <p>Not a Join user?</p>

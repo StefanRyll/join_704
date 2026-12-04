@@ -1,5 +1,11 @@
 # Join – Kanban Task Management
 
+> [!IMPORTANT]
+> This application is a shared portfolio demo and is not intended
+> for production use. Tasks and contacts are shared across all users
+> and may be modified or deleted by others.
+> Please do not enter personal, sensitive, or confidential information.
+
 ## Project Overview
 
 Join is a web-based task management application inspired by the Kanban methodology. It allows users to create, organize, assign, and manage tasks through an interactive drag-and-drop board.
