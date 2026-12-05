@@ -319,7 +319,7 @@ class Board extends Page {
                     <div class="board-task-middle">
                         <div class="left">
                             ${this.generateHTMLLeftSide(x)}
-                            <div class="field-required-text field-required-text-window responsive maxWidth">
+                            <div class="field-required-text field-required-text-window responsive">
                                 <sub>*</sub><span>This field is required</span>
                             </div>
                         </div>

@@ -55,10 +55,6 @@
   gap: 57px;
 }
 
-.add-task {
-  align-items: center;
-}
-
 .header-add-task {
   display: flex;
   justify-content: space-between;
