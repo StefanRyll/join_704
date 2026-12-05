@@ -35,7 +35,9 @@ function setState(x) {
   let state = { page: `${x}` };
   let title = `${x}`;
   let url = `${x.toLowerCase()}.html`;
-  history.pushState(state, title, url);
+  if (history.state?.page !== x) {
+    history.pushState(state, title, url);
+  }
   document.title = "Join - " + capitalizeFirstLetter(title);
   saveState();
   return x;
