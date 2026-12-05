@@ -18,7 +18,7 @@ The refactoring focused on improving code quality, maintainability, data managem
 
 ## Live Demo
 
-**Try Join:** [Launch Application](https://stefan-ryll.com/join/)
+**Try Join:** [Launch Application](https://join.stefan-ryll.com)
 
 You can explore the application using the guest login without creating a personal account.
 

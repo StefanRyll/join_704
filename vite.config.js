@@ -4,7 +4,7 @@ import { resolve, basename } from "node:path";
 
 export default defineConfig({
   root: "index/Main",
-  base: "/join/",
+  base: "/",
 
   build: {
     outDir: "dist",
