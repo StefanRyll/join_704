@@ -214,19 +214,10 @@
     left: 0;
     right: 0;
     bottom: 0;
+    gap: 0;
     background-color: var(--dark-blue);
     color: white;
     z-index: 1;
-  }
-  .respon-logo {
-    width: 46px;
-    height: 56px;
-    object-fit: cover;
-  }
-  .nav-footer {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
   }
   .respon-footer-buttons {
     display: flex;
@@ -242,6 +233,17 @@
     cursor: pointer;
     background-color: #2a3d59;
   }
+  .respon-logo {
+    width: 46px;
+    height: 56px;
+    object-fit: cover;
+  }
+  .nav-footer {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+
   #content {
     left: 0;
     margin-left: 0;
@@ -286,9 +288,6 @@
     cursor: pointer;
     background-color: var(--lightblue);
     transition: 0.1s ease-in-out;
-  }
-  .respon-footer {
-    gap: 0;
   }
   .options-btn-div {
     display: block;
@@ -392,6 +391,7 @@
   }
   #content {
     margin-top: 75px;
+    height: calc(100dvh - 75px - 82px);
   }
   .respon-logo {
     width: 36px;
